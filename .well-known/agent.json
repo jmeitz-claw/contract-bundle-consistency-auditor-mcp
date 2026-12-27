@@ -1,0 +1,150 @@
+{
+  "name": "Contract Bundle Consistency & Cross-Reference Auditor",
+  "description": "Checks a bundle of 1 to 10 related contract documents (.docx, text-based .pdf, .md, .txt) for structural consistency problems: defined terms used but not defined, defined but unused, defined twice, or circular; broken section and exhibit cross-references; numbering gaps; table-of-contents mismatches; party name, date, and amount conflicts across documents; leftover redlines; and unfilled placeholders. Returns a JSON pass, warn, or fail report with 16 deterministic issue codes. Structural consistency QA only, not legal advice. This card is a discovery document. The service is reached through the Apify MCP server or the Apify REST API listed in supportedInterfaces, using the Actor balmy_carving/docx-visual-layout-qa-verifier with mode \"contract-bundle\"; it does not expose a native A2A protocol endpoint.",
+  "supportedInterfaces": [
+    {
+      "url": "https://mcp.apify.com?tools=balmy_carving/docx-visual-layout-qa-verifier",
+      "protocolBinding": "MCP-STREAMABLE-HTTP",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://api.apify.com/v2/actors/balmy_carving~docx-visual-layout-qa-verifier/run-sync-get-dataset-items",
+      "protocolBinding": "APIFY-REST",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "balmy_carving",
+    "url": "https://apify.com/balmy_carving"
+  },
+  "version": "1.0.0",
+  "documentationUrl": "https://apify.com/balmy_carving/docx-visual-layout-qa-verifier",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "securitySchemes": {
+    "apifyBearer": {
+      "httpAuthSecurityScheme": {
+        "scheme": "Bearer",
+        "description": "Apify API token, or a prepaid spend-capped token bought by an agent from Apify AGI. MCP clients can use Apify OAuth sign-in instead."
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "apifyBearer": {
+          "list": []
+        }
+      }
+    }
+  ],
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "audit-contract-bundle",
+      "name": "Audit a contract bundle",
+      "description": "Audits 1 to 10 contract documents for defined-term, cross-reference, numbering, party, date, amount, redline, and placeholder consistency problems. Planned price: $0.10 per checked bundle (contract-bundle-checked) plus the Actor start event.",
+      "tags": [
+        "contract",
+        "legal-ops",
+        "cross-reference",
+        "defined-terms",
+        "consistency",
+        "qa",
+        "verification"
+      ],
+      "examples": [
+        "{\"mode\": \"contract-bundle\", \"documents\": [{\"name\": \"MSA.docx\", \"contentBase64\": \"<base64 DOCX bytes>\"}, {\"name\": \"SOW-1.md\", \"text\": \"# Statement of Work\\n...\"}]}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    }
+  ]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
