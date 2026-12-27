@@ -1,0 +1,29 @@
+# Contract Bundle Consistency & Cross-Reference Auditor
+
+> Audits a bundle of 1 to 10 contract documents (.docx, text-based .pdf, .md, .txt) for defined-term problems, broken section and exhibit cross-references, numbering gaps, party, date, and amount conflicts, leftover redlines, and unfilled placeholders. Returns a JSON pass/warn/fail report with 16 deterministic issue codes. Structural consistency QA only, not legal advice. Runs as contract-bundle mode of the Apify Actor balmy_carving/docx-visual-layout-qa-verifier. Price: $0.10 per checked bundle, plus a $0.00005 Actor start event at up to 1 GB of memory.
+
+## Office QA Suite
+
+- Spreadsheets and PDFs: https://apify.com/balmy_carving/spreadsheet-pdf-qa-verifier
+- PowerPoint (.pptx): https://apify.com/balmy_carving/pptx-visual-layout-qa-verifier
+- Word (.docx): https://apify.com/balmy_carving/docx-visual-layout-qa-verifier
+- Charts (SVG, HTML, PNG): https://apify.com/balmy_carving/chart-svg-visual-layout-qa-verifier
+- HTML email and newsletters: https://apify.com/balmy_carving/html-email-visual-layout-qa-verifier
+- Contract bundles: contract-bundle mode of https://apify.com/balmy_carving/docx-visual-layout-qa-verifier
+
+## How to call it
+
+- MCP (Streamable HTTP): https://mcp.apify.com?tools=balmy_carving/docx-visual-layout-qa-verifier
+- MCP tool name: balmy_carving--docx-visual-layout-qa-verifier
+- MCP auth: Apify OAuth, or header "Authorization: Bearer <Apify API token>".
+- REST: POST https://api.apify.com/v2/actors/balmy_carving~docx-visual-layout-qa-verifier/run-sync-get-dataset-items with the input JSON as the body and the same Authorization header.
+
+## Input
+
+- mode: "contract-bundle" (or omit mode and send only documents)
+- documents: 1 to 10 objects with name plus one of contentBase64, text, or url; optional role
+- bundleOptions: optional checkDefinedTerms, checkCrossReferences, checkPartyDateAmountConsistency, language ("en")
+
+## Issue codes
+
+CONTRACT_UNREADABLE, CONTRACT_EMPTY_DOCUMENT, CONTRACT_TERM_USED_UNDEFINED, CONTRACT_PARTY_NAME_MISMATCH, CONTRACT_PLACEHOLDER_LEFT, CONTRACT_XREF_SECTION_BROKEN, CONTRACT_XREF_EXHIBIT_MISSING, CONTRACT_TERM_DEFINED_UNUSED, CONTRACT_TERM_DEFINED_TWICE, CONTRACT_TERM_CIRCULAR, CONTRACT_NUMBERING_GAP, CONTRACT_DATE_CONFLICT, CONTRACT_AMOUNT_CONFLICT, CONTRACT_REDLINE_MARKUP_LEFT, CONTRACT_TOC_MISMATCH, CONTRACT_EXHIBIT_UNREFERENCED.
